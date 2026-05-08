@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(135deg,#fff0f5 0%,#fce4ec 35%,#f3e5f5 70%,#fff8e1 100%);font-family:'Lato',sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:0}
+.petal{position:absolute;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:0}10%{opacity:.7}90%{opacity:.4}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.wrap{position:relative;z-index:10;width:min(480px,90vw)}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border-radius:28px;border:1.5px solid rgba(249,168,201,.4);box-shadow:0 12px 56px rgba(232,121,159,.16),0 2px 8px rgba(0,0,0,.05);padding:48px 40px 40px;text-align:center;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.step{display:none;flex-direction:column;align-items:center;gap:20px;width:100%}
+.step.active{display:flex;animation:appear .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.big-icon{font-size:3.2rem;animation:pop .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;color:#4a2040;line-height:1.2}
+.title em{font-style:italic;color:#e8799f}
+.sub{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:#e8799f}
+.bubble{background:linear-gradient(135deg,#fff0f6,#fdf0ff);border-radius:20px;padding:18px 22px;border:1px solid rgba(249,168,201,.3);color:#7a4060;font-size:1rem;line-height:1.6;width:100%}
+.bubble strong{color:#4a2040}
+.bubble.special{background:linear-gradient(135deg,#ffe0ec,#fce4ec);border-color:rgba(232,121,159,.4);font-family:'Playfair Display',serif;font-style:italic;font-size:1.08rem;color:#4a2040}
+.question{font-size:.95rem;color:#7a4060;font-style:italic}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#fce4ec;border:1.5px solid rgba(232,121,159,.3);transition:all .3s}
+.dot.done{background:#e8799f;border-color:#e8799f}
+.dot.active{background:#e8799f;border-color:#e8799f;transform:scale(1.3)}
+.btn{background:linear-gradient(135deg,#e8799f,#c2557a);color:white;border:none;border-radius:50px;padding:13px 32px;font-family:'Lato',sans-serif;font-size:.95rem;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 18px rgba(232,121,159,.4);transition:transform .18s,box-shadow .18s;width:100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(232,121,159,.5)}
+.btn:active{transform:scale(.97)}
+.btn-row{display:flex;gap:10px;width:100%}
+.btn-alt{background:transparent;color:#e8799f;border:1.5px solid rgba(232,121,159,.5);border-radius:50px;padding:12px 20px;font-family:'Lato',sans-serif;font-size:.9rem;cursor:pointer;flex:1;transition:all .18s}
+.btn-alt:hover{background:rgba(232,121,159,.08);border-color:#e8799f}
+.clock{font-size:.75rem;color:#c09090;letter-spacing:.1em;margin-top:6px}
+.star-el{position:fixed;pointer-events:none;z-index:50;font-size:1.3rem;animation:sparkle .9s ease-out forwards}
+@keyframes sparkle{0%{transform:scale(0) rotate(0deg);opacity:1}60%{transform:scale(1.5) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}
+.confetti-p{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:100;animation:cfeti 1.3s ease-out forwards}
+@keyframes cfeti{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--dr)) scale(.2);opacity:0}}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<div class="wrap">
+  <div class="card">
+
+    <div class="step active" id="s0">
+      <span class="big-icon">☀️</span>
+      <h1 class="title">Buenos días,<br><em>princesa</em></h1>
+      <p class="sub">✦ tengo algo que decirte ✦</p>
+      <button class="btn" onclick="next()">Leer mensaje ♡</button>
+    </div>
+
+    <div class="step" id="s1">
+      <span class="big-icon">🌸</span>
+      <div class="bubble">
+        Espero que estés muy bien hoy y que te sientas tan <strong>especial</strong> como eres.
+      </div>
+      <p class="question">¿Cómo amaneciste hoy?</p>
+      <div class="btn-row">
+        <button class="btn-alt" onclick="next()">Muy bien 😊</button>
+        <button class="btn-alt" onclick="next()">Con sueño 😴</button>
+      </div>
+    </div>
+
+    <div class="step" id="s2">
+      <span class="big-icon">⭐</span>
+      <div class="bubble">
+        Que todo te salga <strong>bien</strong>, que el día te sonría y que nada te complique la mañana.
+      </div>
+      <p class="question">¿Lista para el día de hoy?</p>
+      <div class="btn-row">
+        <button class="btn-alt" onclick="next()">¡Sí, lista! 💪</button>
+        <button class="btn-alt" onclick="next()">Casi… 😅</button>
+      </div>
+    </div>
+
+    <div class="step" id="s3">
+      <span class="big-icon">🎓</span>
+      <div class="bubble">
+        Que saques <strong>100</strong> en tu presentación y en tu laboratorio — sé que puedes, lo tienes todo.
+      </div>
+      <p class="question">¿Cuánto vas a sacar?</p>
+      <div class="btn-row">
+        <button class="btn-alt" onclick="next()">100, obvio 😎</button>
+        <button class="btn-alt" onclick="next()">¡El mejor! 🏆</button>
+      </div>
+    </div>
+
+    <div class="step" id="s4">
+      <span class="big-icon">🤍</span>
+      <div class="bubble special">
+        No puedo esperar verte hoy.
+      </div>
+      <p class="clock" id="clock"></p>
+      <button class="btn" id="finalBtn" onclick="burst()">Yo tampoco 💖</button>
+    </div>
+
+  </div>
+
+  <div class="dots" id="dots">
+    <div class="dot active" id="d0"></div>
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+    <div class="dot" id="d4"></div>
+  </div>
+</div>
+
+<script>
+let cur = 0;
+const total = 5;
+const petalColors=['#f9a8c9','#ffd6e7','#c8b6e2','#ffd3e8','#ffb3cc','#e8b4f7'];
+const pc=document.getElementById('petals');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  const sz=(8+Math.random()*10)+'px';
+  p.style.cssText=`left:${Math.random()*100}vw;top:-20px;width:${sz};height:${sz};background:${petalColors[Math.floor(Math.random()*petalColors.length)]};border-radius:${Math.random()>.5?'50% 0 50% 0':'50%'};animation-duration:${5+Math.random()*8}s;animation-delay:${Math.random()*8}s;`;
+  pc.appendChild(p);
+}
+
+function next(){
+  if(cur>=total-1)return;
+  document.getElementById('s'+cur).classList.remove('active');
+  document.getElementById('d'+cur).classList.remove('active');
+  document.getElementById('d'+cur).classList.add('done');
+  cur++;
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('d'+cur).classList.add('active');
+}
+
+function updateClock(){
+  const now=new Date();
+  const h=now.getHours().toString().padStart(2,'0');
+  const m=now.getMinutes().toString().padStart(2,'0');
+  const days=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const el=document.getElementById('clock');
+  if(el) el.textContent=`${days[now.getDay()]}, ${now.getDate()} de ${months[now.getMonth()]} · ${h}:${m}`;
+}
+updateClock();
+setInterval(updateClock,1000);
+
+const emojis=['💕','💖','🌸','✨','💫','🌷','💗','⭐','🩷'];
+const cc=['#f9a8c9','#ffd6e7','#e8799f','#c8b6e2','#f7c948','#ff9ec4'];
+
+function burst(){
+  const btn=document.getElementById('finalBtn');
+  const rect=btn.getBoundingClientRect();
+  const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+  for(let i=0;i<16;i++){
+    setTimeout(()=>{
+      const s=document.createElement('div');
+      s.className='star-el';
+      s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left=(cx+(Math.random()-.5)*260)+'px';
+      s.style.top=(cy+(Math.random()-.5)*260)+'px';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),950);
+    },i*50);
+  }
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');
+    c.className='confetti-p';
+    c.style.left=cx+'px';c.style.top=cy+'px';
+    c.style.background=cc[Math.floor(Math.random()*cc.length)];
+    const a=Math.random()*2*Math.PI, d=90+Math.random()*170;
+    c.style.setProperty('--dx',Math.cos(a)*d+'px');
+    c.style.setProperty('--dy',Math.sin(a)*d+'px');
+    c.style.setProperty('--dr',(Math.random()*720-360)+'deg');
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1400);
+  }
+  btn.textContent='¡Nos vemos pronto! 🌸';
+  btn.style.background='linear-gradient(135deg,#c2557a,#9c3060)';
+}
+</script>
+</body>
+</html>
